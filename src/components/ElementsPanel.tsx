@@ -97,10 +97,10 @@ function PTile({
         borderRadius: compact ? 4 : 6,
         cursor: dimmed ? 'not-allowed' : 'pointer',
         userSelect: 'none',
-        transition: 'all 0.15s ease',
+        transition: 'all 0.2s ease',
         touchAction: 'auto',
         background: selected ? c.border : c.bg,
-        border: `1.5px solid ${selected ? c.border : c.border + '60'}`,
+        border: `1.5px solid ${selected ? c.border : c.border + '40'}`,
         color: selected ? '#ffffff' : c.text,
         opacity: dimmed ? 0.2 : 1,
         display: 'flex',
@@ -110,20 +110,21 @@ function PTile({
         padding: compact ? 1 : 3,
         position: 'relative',
         zIndex: selected ? 5 : 1,
-        boxShadow: selected ? `0 2px 10px ${c.border}40` : 'none',
+        boxShadow: selected ? `0 2px 12px ${c.border}40, 0 0 8px ${c.border}20` : 'none',
         pointerEvents: dimmed ? 'none' : 'auto',
+        backdropFilter: 'blur(4px)',
       }}
       onMouseEnter={e => {
         const d = e.currentTarget as HTMLDivElement;
         d.style.transform = 'scale(1.2)';
         d.style.zIndex = '20';
-        d.style.boxShadow = `0 4px 14px ${c.border}30`;
+        d.style.boxShadow = `0 4px 16px ${c.border}30, 0 0 12px ${c.border}15`;
       }}
       onMouseLeave={e => {
         const d = e.currentTarget as HTMLDivElement;
         d.style.transform = 'scale(1)';
         d.style.zIndex = selected ? '5' : '1';
-        d.style.boxShadow = selected ? `0 2px 10px ${c.border}40` : 'none';
+        d.style.boxShadow = selected ? `0 2px 12px ${c.border}40, 0 0 8px ${c.border}20` : 'none';
       }}
     >
       <span style={{ fontSize: compact ? '5px' : 'clamp(7px, 0.6vw, 10px)', opacity: 0.7, lineHeight: 1, fontFamily: '"Space Mono", monospace' }}>
@@ -168,7 +169,7 @@ function ElementDetail({ el, isMobile, onAddToLab }: { el: ElementData; isMobile
         <span style={{ fontFamily: '"Space Mono", monospace', fontSize: 11, color: c.text, opacity: 0.6 }}>{el.atomicNumber}</span>
         <span style={{ fontFamily: '"Nunito", sans-serif', fontWeight: 900, fontSize: isMobile ? 34 : 52, color: c.text, lineHeight: 1 }}>{el.symbol}</span>
         <span style={{ fontFamily: '"Inter", sans-serif', fontSize: isMobile ? 11 : 14, color: c.text, marginTop: 6, textAlign: 'center', fontWeight: 600 }}>{el.name}</span>
-        <span style={{ fontFamily: '"Inter", sans-serif', fontSize: 9, color: c.text, opacity: 0.7, background: theme.surface, border: `1px solid ${c.border}60`, borderRadius: 6, padding: '3px 10px', marginTop: 8, textTransform: 'capitalize', letterSpacing: '0.05em', textAlign: 'center' }}>
+        <span style={{ fontFamily: '"Inter", sans-serif', fontSize: 9, color: c.text, opacity: 0.7, background: theme.glassBgSubtle, border: `1px solid ${c.border}60`, borderRadius: 6, padding: '3px 10px', marginTop: 8, textTransform: 'capitalize', letterSpacing: '0.05em', textAlign: 'center', backdropFilter: 'blur(6px)' }}>
           {el.category.replace(/-/g, ' ')}
         </span>
       </div>
@@ -177,7 +178,7 @@ function ElementDetail({ el, isMobile, onAddToLab }: { el: ElementData; isMobile
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ display: 'grid', gridTemplateColumns: isMobile ? 'repeat(4, 1fr)' : '1fr 1fr', gap: isMobile ? 5 : 8, marginBottom: 8 }}>
           {stats.map(([label, value]) => (
-            <div key={label} style={{ background: theme.surfaceAlt, border: `1px solid ${theme.border}`, borderRadius: 10, padding: isMobile ? '5px 7px' : '8px 10px' }}>
+            <div key={label} style={{ background: theme.glassBgSubtle, border: `1px solid ${theme.glassBorder}`, borderRadius: 12, padding: isMobile ? '5px 7px' : '8px 10px', backdropFilter: 'blur(8px)' }}>
               <p style={{ fontFamily: '"Inter", sans-serif', fontSize: 8, color: theme.textTertiary, marginBottom: 3, textTransform: 'uppercase', letterSpacing: '0.06em' }}>{label}</p>
               <p style={{ fontFamily: '"Nunito", sans-serif', fontSize: isMobile ? 11 : 13, color: theme.text, fontWeight: 700, textTransform: 'capitalize' }}>{value}</p>
             </div>
@@ -188,11 +189,11 @@ function ElementDetail({ el, isMobile, onAddToLab }: { el: ElementData; isMobile
           <button
             onClick={onAddToLab}
             style={{
-              width: '100%', marginTop: 8, padding: '10px', borderRadius: 10, cursor: 'pointer',
+              width: '100%', marginTop: 8, padding: '10px', borderRadius: 12, cursor: 'pointer',
               fontFamily: '"Nunito", sans-serif', fontSize: 13, fontWeight: 800,
-              letterSpacing: '0.05em', background: theme.accent, border: `1px solid ${theme.accentDark}`,
-              color: '#ffffff', boxShadow: `0 2px 10px ${theme.accent}30`,
-              transition: 'all 0.15s',
+              letterSpacing: '0.05em', background: `linear-gradient(135deg, ${theme.accent}, ${theme.accentLight})`, border: `1px solid ${theme.accentDark}`,
+              color: '#ffffff', boxShadow: `0 4px 16px ${theme.accent}30`,
+              transition: 'all 0.25s',
             }}
           >
             ADD TO LAB
@@ -200,7 +201,7 @@ function ElementDetail({ el, isMobile, onAddToLab }: { el: ElementData; isMobile
         )}
 
         {!isMobile && (
-          <div style={{ background: theme.surfaceAlt, border: `1px solid ${theme.border}`, borderRadius: 10, padding: '10px 12px', marginTop: 8 }}>
+          <div style={{ background: theme.glassBgSubtle, border: `1px solid ${theme.glassBorder}`, borderRadius: 12, padding: '10px 12px', marginTop: 8, backdropFilter: 'blur(8px)' }}>
             <p style={{ fontFamily: '"Inter", sans-serif', fontSize: 9, color: theme.textTertiary, marginBottom: 8, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Valence Shell (max 8)</p>
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
               {Array.from({ length: 8 }, (_, i) => (
@@ -429,7 +430,7 @@ export function ElementsPanel({ onClose, onToast }: ElementsPanelProps) {
 
         {/* ── Desktop / tablet right panel ── */}
         {!isMobile && (
-          <div style={{ width: isTablet ? 220 : 270, flexShrink: 0, borderLeft: `1px solid ${theme.border}`, background: theme.surface, padding: 16, overflowY: 'auto' }}>
+          <div style={{ width: isTablet ? 220 : 270, flexShrink: 0, borderLeft: `1px solid ${theme.glassBorder}`, background: theme.glassBg, padding: 16, overflowY: 'auto', backdropFilter: theme.glassBlur }}>
             {selected
               ? <ElementDetail el={selected} onAddToLab={isTablet ? () => addToLab(selected) : undefined} />
               : <p style={{ color: theme.textTertiary, fontSize: 13, textAlign: 'center', marginTop: 40, fontFamily: '"Inter", sans-serif' }}>{isTablet ? 'Tap any element' : 'Click any element'}</p>
@@ -441,13 +442,15 @@ export function ElementsPanel({ onClose, onToast }: ElementsPanelProps) {
         {isMobile && (
           <div style={{
             position: 'absolute', bottom: 0, left: 0, right: 0,
-            background: theme.surface,
-            borderTop: `2px solid ${activeCatColor ? activeCatColor.border : theme.border}`,
+            background: theme.glassBgStrong,
+            borderTop: `2px solid ${activeCatColor ? activeCatColor.border : theme.glassBorder}`,
             borderRadius: '16px 16px 0 0',
             transform: detailOpen ? 'translateY(0)' : 'translateY(calc(100% - 50px))',
             transition: 'transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
             zIndex: 100,
-            boxShadow: '0 -4px 24px rgba(0,0,0,0.08)',
+            boxShadow: '0 -8px 32px rgba(0,0,0,0.15)',
+            backdropFilter: 'blur(24px) saturate(180%)',
+            WebkitBackdropFilter: 'blur(24px) saturate(180%)',
             maxHeight: '60vh',
             display: 'flex',
             flexDirection: 'column',

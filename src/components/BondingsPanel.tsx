@@ -39,7 +39,7 @@ function MolecularDiagram({ structure, bondColor, size = 120, theme }: {
   const fontSize = size < 100 ? 5 : 7;
 
   return (
-    <svg width={size} height={size} viewBox="0 0 100 100" style={{ borderRadius: 10, background: theme.surfaceAlt, border: `1px solid ${theme.borderLight}`, flexShrink: 0 }}>
+    <svg width={size} height={size} viewBox="0 0 100 100" style={{ borderRadius: 12, background: theme.glassBgSubtle, border: `1px solid ${theme.glassBorder}`, flexShrink: 0, backdropFilter: 'blur(8px)' }}>
       {/* Bonds */}
       {structure.bonds.map((bond, i) => {
         const a = structure.atoms[bond.a];
@@ -89,15 +89,16 @@ function BondingCard({ entry, theme }: { entry: BondingEntry; theme: ReturnType<
   return (
     <div
       style={{
-        borderRadius: 14,
+        borderRadius: 16,
         overflow: 'hidden',
-        background: theme.surface,
-        border: `1px solid ${theme.border}`,
-        transition: 'all 0.2s',
-        boxShadow: theme.shadow,
+        background: theme.glassBg,
+        border: `1px solid ${theme.glassBorder}`,
+        transition: 'all 0.25s',
+        boxShadow: theme.glassShadow,
+        backdropFilter: theme.glassBlur,
       }}
-      onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.boxShadow = theme.shadowLg; (e.currentTarget as HTMLDivElement).style.borderColor = bondInfo.color + '60'; }}
-      onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.boxShadow = theme.shadow; (e.currentTarget as HTMLDivElement).style.borderColor = theme.border; }}
+      onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.boxShadow = theme.shadowLg; (e.currentTarget as HTMLDivElement).style.borderColor = bondInfo.color + '40'; }}
+      onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.boxShadow = theme.glassShadow; (e.currentTarget as HTMLDivElement).style.borderColor = theme.glassBorder; }}
     >
       {/* Header */}
       <div
@@ -153,7 +154,7 @@ function BondingCard({ entry, theme }: { entry: BondingEntry; theme: ReturnType<
           )}
 
           {/* Description */}
-          <div style={{ padding: '12px 14px', background: theme.surfaceAlt, borderRadius: 10, border: `1px solid ${theme.borderLight}` }}>
+          <div style={{ padding: '12px 14px', background: theme.glassBgSubtle, borderRadius: 12, border: `1px solid ${theme.glassBorder}`, backdropFilter: 'blur(8px)' }}>
             <p style={{ fontFamily: '"Nunito", sans-serif', fontSize: 10, fontWeight: 800, letterSpacing: '0.08em', color: bondInfo.color, marginBottom: 6, textTransform: 'uppercase' }}>
               How It Bonds
             </p>
@@ -163,7 +164,7 @@ function BondingCard({ entry, theme }: { entry: BondingEntry; theme: ReturnType<
           </div>
 
           {/* Properties */}
-          <div style={{ padding: '12px 14px', background: theme.surfaceAlt, borderRadius: 10, border: `1px solid ${theme.borderLight}` }}>
+          <div style={{ padding: '12px 14px', background: theme.glassBgSubtle, borderRadius: 12, border: `1px solid ${theme.glassBorder}`, backdropFilter: 'blur(8px)' }}>
             <p style={{ fontFamily: '"Nunito", sans-serif', fontSize: 10, fontWeight: 800, letterSpacing: '0.08em', color: theme.accent, marginBottom: 6, textTransform: 'uppercase' }}>
               Properties & Uses
             </p>
@@ -180,7 +181,7 @@ function BondingCard({ entry, theme }: { entry: BondingEntry; theme: ReturnType<
               ['State', entry.state.charAt(0).toUpperCase() + entry.state.slice(1)],
               ['Atoms', entry.atoms.join(', ')],
             ].map(([label, value]) => (
-              <div key={label} style={{ padding: '10px 12px', borderRadius: 10, background: theme.surface, border: `1px solid ${theme.border}` }}>
+              <div key={label} style={{ padding: '10px 12px', borderRadius: 12, background: theme.glassBgSubtle, border: `1px solid ${theme.glassBorder}`, backdropFilter: 'blur(8px)' }}>
                 <p style={{ fontFamily: '"Inter", sans-serif', fontSize: 9, color: theme.textTertiary, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 3 }}>{label}</p>
                 <p style={{ fontFamily: '"Nunito", sans-serif', fontSize: 14, fontWeight: 700, color: theme.text }}>{value}</p>
               </div>
@@ -236,13 +237,13 @@ export function BondingsPanel({ onClose }: BondingsPanelProps) {
   const activeFilterCount = (bondFilter !== 'all' ? 1 : 0) + (catFilter !== 'all' ? 1 : 0);
 
   return (
-    <div style={{ position: 'fixed', inset: 0, zIndex: 2000, display: 'flex', flexDirection: 'column', background: theme.bg, fontFamily: '"Inter", sans-serif' }}>
+    <div style={{ position: 'fixed', inset: 0, zIndex: 2000, display: 'flex', flexDirection: 'column', background: theme.glassBgStrong, fontFamily: '"Inter", sans-serif', backdropFilter: 'blur(32px) saturate(200%)', WebkitBackdropFilter: 'blur(32px) saturate(200%)' }}>
 
       {/* Header */}
       <div style={{
         display: 'flex', flexDirection: isMobile ? 'column' : 'row', alignItems: isMobile ? 'stretch' : 'center', justifyContent: 'space-between',
-        padding: isMobile ? '12px 14px' : '14px 24px', background: theme.surface, borderBottom: `1px solid ${theme.border}`,
-        flexShrink: 0, gap: isMobile ? 10 : 12, boxShadow: theme.shadow,
+        padding: isMobile ? '12px 14px' : '14px 24px', background: theme.glassBg, borderBottom: `1px solid ${theme.glassBorder}`,
+        flexShrink: 0, gap: isMobile ? 10 : 12, boxShadow: theme.glassShadow, backdropFilter: theme.glassBlur,
       }}>
         {/* Title row */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
@@ -301,11 +302,11 @@ export function BondingsPanel({ onClose }: BondingsPanelProps) {
               placeholder={isMobile ? 'Search...' : 'Search bonds, compounds, atoms...'}
               style={{
                 width: '100%', padding: '8px 14px 8px 34px', background: theme.inputBg, border: `1px solid ${theme.inputBorder}`,
-                borderRadius: 10, color: theme.text, fontFamily: '"Inter", sans-serif',
-                fontSize: 13, outline: 'none', transition: 'border-color 0.2s', boxSizing: 'border-box',
+                borderRadius: 12, color: theme.text, fontFamily: '"Inter", sans-serif',
+                fontSize: 13, outline: 'none', transition: 'all 0.25s', boxSizing: 'border-box', backdropFilter: 'blur(8px)',
               }}
-              onFocus={e => (e.currentTarget.style.borderColor = theme.accent)}
-              onBlur={e => (e.currentTarget.style.borderColor = theme.inputBorder)}
+              onFocus={e => { e.currentTarget.style.borderColor = theme.accent; e.currentTarget.style.boxShadow = `0 0 16px ${theme.accent}20`; }}
+              onBlur={e => { e.currentTarget.style.borderColor = theme.inputBorder; e.currentTarget.style.boxShadow = 'none'; }}
             />
           </div>
           {!isMobile && (
