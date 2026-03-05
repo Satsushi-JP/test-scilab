@@ -40,15 +40,15 @@ export function PeriodicTablePanel({ onToast, isMobile, isTablet }: PeriodicTabl
         value={searchTerm}
         onChange={e => setSearchTerm(e.target.value)}
         placeholder="Search by name, symbol, or number..."
-        style={{ width: '100%', padding: '9px 14px', borderRadius: 10, fontFamily: '"Inter", sans-serif', fontSize: 13, outline: 'none', background: theme.inputBg, border: `1px solid ${theme.inputBorder}`, color: theme.text, caretColor: theme.accent, boxSizing: 'border-box', transition: 'border-color 0.2s' }}
-        onFocus={e => (e.currentTarget.style.borderColor = theme.accent)}
-        onBlur={e => (e.currentTarget.style.borderColor = theme.inputBorder)}
+        style={{ width: '100%', padding: '9px 14px', borderRadius: 12, fontFamily: '"Inter", sans-serif', fontSize: 13, outline: 'none', background: theme.inputBg, border: `1px solid ${theme.inputBorder}`, color: theme.text, caretColor: theme.accent, boxSizing: 'border-box', transition: 'all 0.25s', backdropFilter: 'blur(8px)' }}
+        onFocus={e => { e.currentTarget.style.borderColor = theme.accent; e.currentTarget.style.boxShadow = `0 0 16px ${theme.accent}20`; }}
+        onBlur={e => { e.currentTarget.style.borderColor = theme.inputBorder; e.currentTarget.style.boxShadow = 'none'; }}
       />
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
         {FILTER_CATEGORIES.map(c => (
           <button key={c} onClick={() => setFilterCat(c)}
-            style={{ padding: '4px 12px', fontSize: 12, borderRadius: 8, cursor: 'pointer', fontFamily: '"Nunito", sans-serif', fontWeight: 700, whiteSpace: 'nowrap', transition: 'all 0.15s', background: filterCat === c ? theme.accent : theme.surfaceAlt, color: filterCat === c ? '#ffffff' : theme.textSecondary, border: filterCat === c ? `1px solid ${theme.accentDark}` : `1px solid ${theme.border}` }}>
+            style={{ padding: '4px 12px', fontSize: 12, borderRadius: 10, cursor: 'pointer', fontFamily: '"Nunito", sans-serif', fontWeight: 700, whiteSpace: 'nowrap', transition: 'all 0.2s', background: filterCat === c ? `linear-gradient(135deg, ${theme.accent}, ${theme.accentLight})` : theme.glassBgSubtle, color: filterCat === c ? '#ffffff' : theme.textSecondary, border: filterCat === c ? `1px solid ${theme.accentDark}` : `1px solid ${theme.glassBorder}`, boxShadow: filterCat === c ? `0 2px 10px ${theme.accent}30` : 'none', backdropFilter: 'blur(8px)' }}>
             {c === 'all' ? 'All' : c.replace(/-/g, ' ')}
           </button>
         ))}
@@ -56,7 +56,7 @@ export function PeriodicTablePanel({ onToast, isMobile, isTablet }: PeriodicTabl
 
       {!showFiltered && (
         <button onClick={() => setShowFull(v => !v)}
-          style={{ padding: '7px 14px', borderRadius: 10, cursor: 'pointer', fontFamily: '"Nunito", sans-serif', fontSize: 13, fontWeight: 700, textAlign: 'left', background: theme.surfaceAlt, border: `1px solid ${theme.border}`, color: theme.textSecondary, transition: 'all 0.15s' }}>
+          style={{ padding: '7px 14px', borderRadius: 12, cursor: 'pointer', fontFamily: '"Nunito", sans-serif', fontSize: 13, fontWeight: 700, textAlign: 'left', background: theme.glassBgSubtle, border: `1px solid ${theme.glassBorder}`, color: theme.textSecondary, transition: 'all 0.2s', backdropFilter: 'blur(8px)' }}>
           {showFull ? 'Show Common Only' : 'Show All 118 Elements'}
         </button>
       )}

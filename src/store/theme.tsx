@@ -10,6 +10,15 @@ export interface ThemeTokens {
   surfaceAlt: string;
   surfaceHover: string;
 
+  // Glass
+  glassBg: string;
+  glassBlur: string;
+  glassBorder: string;
+  glassShadow: string;
+  glassHighlight: string;
+  glassBgStrong: string;
+  glassBgSubtle: string;
+
   // Borders
   border: string;
   borderLight: string;
@@ -19,7 +28,7 @@ export interface ThemeTokens {
   textSecondary: string;
   textTertiary: string;
 
-  // Accent (teal)
+  // Accent (teal-cyan)
   accent: string;
   accentDark: string;
   accentLight: string;
@@ -77,120 +86,136 @@ export interface ThemeTokens {
 
 const lightTheme: ThemeTokens = {
   isDark: false,
-  bg: '#f8fafc',
-  surface: '#ffffff',
-  surfaceAlt: '#f8fafc',
-  surfaceHover: '#f0fdfa',
+  bg: 'transparent',
+  surface: 'rgba(255,255,255,0.45)',
+  surfaceAlt: 'rgba(255,255,255,0.3)',
+  surfaceHover: 'rgba(255,255,255,0.6)',
 
-  border: '#e2e8f0',
-  borderLight: '#f1f5f9',
+  glassBg: 'rgba(255,255,255,0.35)',
+  glassBlur: 'blur(20px)',
+  glassBorder: 'rgba(255,255,255,0.5)',
+  glassShadow: '0 8px 32px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.6)',
+  glassHighlight: 'rgba(255,255,255,0.7)',
+  glassBgStrong: 'rgba(255,255,255,0.6)',
+  glassBgSubtle: 'rgba(255,255,255,0.2)',
 
-  text: '#1e293b',
-  textSecondary: '#64748b',
-  textTertiary: '#94a3b8',
+  border: 'rgba(255,255,255,0.4)',
+  borderLight: 'rgba(255,255,255,0.25)',
 
-  accent: '#14b8a6',
-  accentDark: '#0d9488',
-  accentLight: '#5eead4',
-  accentBg: '#f0fdfa',
-  accentBorder: '#99f6e4',
+  text: '#1a1a2e',
+  textSecondary: '#4a5568',
+  textTertiary: '#718096',
 
-  inputBg: '#f8fafc',
-  inputBorder: '#e2e8f0',
+  accent: '#0ea5e9',
+  accentDark: '#0284c7',
+  accentLight: '#38bdf8',
+  accentBg: 'rgba(14,165,233,0.1)',
+  accentBorder: 'rgba(14,165,233,0.25)',
 
-  progressBg: '#e2e8f0',
+  inputBg: 'rgba(255,255,255,0.4)',
+  inputBorder: 'rgba(255,255,255,0.5)',
 
-  shadow: '0 1px 3px rgba(0,0,0,0.04)',
-  shadowLg: '0 8px 32px rgba(0,0,0,0.12)',
-  overlay: 'rgba(0,0,0,0.3)',
+  progressBg: 'rgba(255,255,255,0.35)',
 
-  scrollbarTrack: '#f1f5f9',
-  scrollbarThumb: '#94a3b8',
-  scrollbarThumbHover: '#64748b',
+  shadow: '0 4px 16px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.5)',
+  shadowLg: '0 12px 40px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.5)',
+  overlay: 'rgba(0,0,0,0.25)',
 
-  toastBg: '#ffffff',
-  toastBorder: '#14b8a6',
-  toastShadow: '0 4px 16px rgba(0,0,0,0.1), 0 0 0 1px rgba(20,184,166,0.2)',
-  toastText: '#0f766e',
+  scrollbarTrack: 'rgba(255,255,255,0.2)',
+  scrollbarThumb: 'rgba(0,0,0,0.15)',
+  scrollbarThumbHover: 'rgba(0,0,0,0.25)',
+
+  toastBg: 'rgba(255,255,255,0.7)',
+  toastBorder: '#0ea5e9',
+  toastShadow: '0 8px 32px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.5)',
+  toastText: '#0c4a6e',
 
   dangerText: '#ef4444',
-  dangerBg: '#fef2f2',
-  dangerBorder: '#fecaca',
+  dangerBg: 'rgba(239,68,68,0.08)',
+  dangerBorder: 'rgba(239,68,68,0.25)',
 
   logoText: '#0f172a',
-  subtitleText: '#94a3b8',
+  subtitleText: '#64748b',
 
-  statBg: '#f1f5f9',
-  statText: '#94a3b8',
+  statBg: 'rgba(255,255,255,0.4)',
+  statText: '#64748b',
 
-  formulaBg: '#ffffff',
-  formulaBorder: '#99f6e4',
+  formulaBg: 'rgba(255,255,255,0.65)',
+  formulaBorder: 'rgba(14,165,233,0.3)',
 
-  sandboxBg: 'linear-gradient(135deg, #f8fafc 0%, #f0fdfa 50%, #ecfdf5 100%)',
-  sandboxBgHover: '#f0fdfa',
-  sandboxBorder: '#cbd5e1',
-  sandboxBorderHover: '#14b8a6',
-  sandboxEmptyIcon: '#e2e8f0',
-  sandboxDotColor: '#94a3b8',
+  sandboxBg: 'rgba(255,255,255,0.15)',
+  sandboxBgHover: 'rgba(255,255,255,0.25)',
+  sandboxBorder: 'rgba(255,255,255,0.3)',
+  sandboxBorderHover: '#0ea5e9',
+  sandboxEmptyIcon: 'rgba(255,255,255,0.35)',
+  sandboxDotColor: 'rgba(0,0,0,0.1)',
 };
 
 const darkTheme: ThemeTokens = {
   isDark: true,
-  bg: '#0c1222',
-  surface: '#162032',
-  surfaceAlt: '#1a2740',
-  surfaceHover: '#1a3a3a',
+  bg: 'transparent',
+  surface: 'rgba(15,23,42,0.55)',
+  surfaceAlt: 'rgba(15,23,42,0.45)',
+  surfaceHover: 'rgba(30,41,59,0.6)',
 
-  border: '#2a3a52',
-  borderLight: '#1e2e46',
+  glassBg: 'rgba(15,23,42,0.45)',
+  glassBlur: 'blur(20px)',
+  glassBorder: 'rgba(255,255,255,0.08)',
+  glassShadow: '0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05)',
+  glassHighlight: 'rgba(255,255,255,0.06)',
+  glassBgStrong: 'rgba(15,23,42,0.7)',
+  glassBgSubtle: 'rgba(15,23,42,0.3)',
 
-  text: '#e8edf5',
-  textSecondary: '#8899b0',
-  textTertiary: '#5a6f8a',
+  border: 'rgba(255,255,255,0.08)',
+  borderLight: 'rgba(255,255,255,0.05)',
 
-  accent: '#2dd4bf',
-  accentDark: '#14b8a6',
-  accentLight: '#5eead4',
-  accentBg: '#0d2e2e',
-  accentBorder: '#1a5c5c',
+  text: '#e2e8f0',
+  textSecondary: '#94a3b8',
+  textTertiary: '#64748b',
 
-  inputBg: '#1a2740',
-  inputBorder: '#2a3a52',
+  accent: '#38bdf8',
+  accentDark: '#0ea5e9',
+  accentLight: '#7dd3fc',
+  accentBg: 'rgba(56,189,248,0.1)',
+  accentBorder: 'rgba(56,189,248,0.2)',
 
-  progressBg: '#2a3a52',
+  inputBg: 'rgba(15,23,42,0.5)',
+  inputBorder: 'rgba(255,255,255,0.1)',
 
-  shadow: '0 1px 3px rgba(0,0,0,0.3)',
-  shadowLg: '0 8px 32px rgba(0,0,0,0.5)',
-  overlay: 'rgba(0,0,0,0.6)',
+  progressBg: 'rgba(255,255,255,0.08)',
 
-  scrollbarTrack: '#162032',
-  scrollbarThumb: '#3a4f6a',
-  scrollbarThumbHover: '#5a6f8a',
+  shadow: '0 4px 16px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.04)',
+  shadowLg: '0 12px 40px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.04)',
+  overlay: 'rgba(0,0,0,0.5)',
 
-  toastBg: '#162032',
-  toastBorder: '#2dd4bf',
-  toastShadow: '0 4px 16px rgba(0,0,0,0.4), 0 0 0 1px rgba(45,212,191,0.3)',
-  toastText: '#2dd4bf',
+  scrollbarTrack: 'rgba(255,255,255,0.03)',
+  scrollbarThumb: 'rgba(255,255,255,0.1)',
+  scrollbarThumbHover: 'rgba(255,255,255,0.18)',
+
+  toastBg: 'rgba(15,23,42,0.75)',
+  toastBorder: '#38bdf8',
+  toastShadow: '0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05)',
+  toastText: '#7dd3fc',
 
   dangerText: '#f87171',
-  dangerBg: '#2a1a1a',
-  dangerBorder: '#7f1d1d',
+  dangerBg: 'rgba(248,113,113,0.1)',
+  dangerBorder: 'rgba(248,113,113,0.2)',
 
   logoText: '#f1f5f9',
-  subtitleText: '#5a6f8a',
+  subtitleText: '#64748b',
 
-  statBg: '#1a2740',
-  statText: '#5a6f8a',
+  statBg: 'rgba(255,255,255,0.05)',
+  statText: '#64748b',
 
-  formulaBg: '#162032',
-  formulaBorder: '#1a5c5c',
+  formulaBg: 'rgba(15,23,42,0.7)',
+  formulaBorder: 'rgba(56,189,248,0.25)',
 
-  sandboxBg: 'linear-gradient(135deg, #0c1222 0%, #0d2222 50%, #0a1e1a 100%)',
-  sandboxBgHover: '#0d2e2e',
-  sandboxBorder: '#2a3a52',
-  sandboxBorderHover: '#2dd4bf',
-  sandboxEmptyIcon: '#2a3a52',
-  sandboxDotColor: '#2a3a52',
+  sandboxBg: 'rgba(15,23,42,0.25)',
+  sandboxBgHover: 'rgba(15,23,42,0.35)',
+  sandboxBorder: 'rgba(255,255,255,0.08)',
+  sandboxBorderHover: '#38bdf8',
+  sandboxEmptyIcon: 'rgba(255,255,255,0.08)',
+  sandboxDotColor: 'rgba(255,255,255,0.06)',
 };
 
 type ThemeMode = 'light' | 'dark';
@@ -209,7 +234,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       const saved = localStorage.getItem('scilab-theme');
       if (saved === 'dark' || saved === 'light') return saved;
     }
-    return 'light';
+    return 'dark';
   });
 
   useEffect(() => {

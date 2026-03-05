@@ -136,11 +136,11 @@ export function SandboxAtom({ atom }: SandboxAtomProps) {
         background: color,
         border: `3px solid ${colors.border}`,
         boxShadow: dragging
-          ? `0 4px 20px ${color}60, 0 0 0 4px ${color}20`
-          : `0 2px 8px ${color}30`,
+          ? `0 4px 24px ${color}60, 0 0 0 4px ${color}20, 0 0 32px ${color}30`
+          : `0 2px 12px ${color}40, 0 0 16px ${color}15`,
         cursor: dragging ? 'grabbing' : 'grab',
         zIndex: dragging ? 100 : 2,
-        transition: dragging ? 'none' : 'box-shadow 0.2s',
+        transition: dragging ? 'none' : 'box-shadow 0.25s',
         touchAction: 'none',
       }}
     >

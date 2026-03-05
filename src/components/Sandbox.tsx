@@ -15,7 +15,7 @@ const BUBBLES = Array.from({ length: 20 }, (_, i) => ({
   size: i % 5 === 0 ? 12 : i % 3 === 0 ? 8 : 6,
   duration: (3 + (i % 5) * 0.8).toFixed(1),
   delay: ((i * 0.5) % 4).toFixed(1),
-  color: ['#14b8a6', '#06b6d4', '#10b981', '#0ea5e9'][i % 4],
+  color: ['#0ea5e9', '#06b6d4', '#14b8a6', '#38bdf8'][i % 4],
 }));
 
 interface SandboxProps { isMobile?: boolean; }
@@ -60,7 +60,7 @@ export function Sandbox({ isMobile }: SandboxProps) {
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className="relative flex-1 rounded-2xl overflow-hidden transition-all duration-200"
+      className="relative flex-1 rounded-2xl overflow-hidden transition-all duration-200 glass-panel"
       style={{
         minHeight: isMobile ? 0 : 260,
         height: isMobile ? '100%' : undefined,
@@ -68,7 +68,9 @@ export function Sandbox({ isMobile }: SandboxProps) {
           ? theme.sandboxBgHover
           : theme.sandboxBg,
         border: dragOver ? `2px dashed ${theme.sandboxBorderHover}` : `2px dashed ${theme.sandboxBorder}`,
-        boxShadow: dragOver ? `inset 0 0 30px ${theme.accent}10` : 'inset 0 0 20px rgba(0,0,0,0.02)',
+        boxShadow: dragOver ? `inset 0 0 40px ${theme.accent}15, ${theme.glassShadow}` : theme.glassShadow,
+        backdropFilter: 'blur(16px) saturate(150%)',
+        WebkitBackdropFilter: 'blur(16px) saturate(150%)',
       }}
     >
       {/* Floating bubbles */}
@@ -82,15 +84,16 @@ export function Sandbox({ isMobile }: SandboxProps) {
             width: bubble.size,
             height: bubble.size,
             background: bubble.color,
-            opacity: theme.isDark ? 0.12 : 0.08,
+            opacity: theme.isDark ? 0.15 : 0.12,
             animationDuration: `${bubble.duration}s`,
             animationDelay: `${bubble.delay}s`,
+            boxShadow: `0 0 ${bubble.size * 2}px ${bubble.color}40`,
           }}
         />
       ))}
 
       {/* Subtle dot grid */}
-      <svg className="absolute inset-0 w-full h-full pointer-events-none opacity-[0.06]">
+      <svg className="absolute inset-0 w-full h-full pointer-events-none opacity-[0.05]">
         <defs>
           <pattern id="dots" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
             <circle cx="15" cy="15" r="1.2" fill={theme.sandboxDotColor} />
@@ -102,13 +105,20 @@ export function Sandbox({ isMobile }: SandboxProps) {
       {/* Empty state */}
       {state.placedAtoms.length === 0 && (
         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none" style={{ gap: 8 }}>
-          <div style={{ width: 56, height: 56, borderRadius: 16, background: theme.sandboxEmptyIcon, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div className="glass-panel" style={{
+            width: 60, height: 60, borderRadius: 18,
+            background: theme.glassBgSubtle,
+            border: `1px solid ${theme.glassBorder}`,
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            backdropFilter: 'blur(12px)',
+            boxShadow: `0 0 24px ${theme.accent}15`,
+          }}>
             <FlaskConical size={28} color={theme.textTertiary} />
           </div>
           {isMobile ? (
             <>
               <p style={{ fontFamily: '"Nunito", sans-serif', fontWeight: 800, fontSize: 14, color: theme.textTertiary, letterSpacing: '0.02em' }}>Lab is Empty</p>
-              <div style={{ background: theme.surface, border: `1px solid ${theme.border}`, borderRadius: 12, padding: '10px 18px', textAlign: 'center', maxWidth: 240, boxShadow: theme.shadow }}>
+              <div className="glass-panel" style={{ background: theme.glassBg, border: `1px solid ${theme.glassBorder}`, borderRadius: 14, padding: '10px 18px', textAlign: 'center', maxWidth: 240, boxShadow: theme.glassShadow, backdropFilter: 'blur(16px)' }}>
                 <p style={{ fontFamily: '"Inter", sans-serif', fontSize: 12, color: theme.textSecondary }}>
                   Go to the <span style={{ color: theme.accent, fontWeight: 700 }}>Guide</span> tab
                 </p>
@@ -120,7 +130,7 @@ export function Sandbox({ isMobile }: SandboxProps) {
           ) : (
             <>
               <p style={{ fontFamily: '"Nunito", sans-serif', fontWeight: 800, fontSize: 15, color: theme.textTertiary, letterSpacing: '0.02em' }}>Drag Atoms Here</p>
-              <p style={{ fontFamily: '"Inter", sans-serif', fontSize: 12, marginTop: 2, color: theme.isDark ? theme.textTertiary : '#cbd5e1' }}>Double-click atoms to remove</p>
+              <p style={{ fontFamily: '"Inter", sans-serif', fontSize: 12, marginTop: 2, color: theme.textTertiary }}>Double-click atoms to remove</p>
             </>
           )}
         </div>
@@ -132,7 +142,7 @@ export function Sandbox({ isMobile }: SandboxProps) {
       {/* Formula overlay */}
       {state.formula && (
         <div
-          className="absolute bottom-3 left-1/2 -translate-x-1/2 px-5 py-2 rounded-xl z-10"
+          className="absolute bottom-3 left-1/2 -translate-x-1/2 px-5 py-2 rounded-xl z-10 glass-panel"
           style={{
             fontFamily: '"Nunito", sans-serif',
             fontSize: 18,
@@ -141,7 +151,9 @@ export function Sandbox({ isMobile }: SandboxProps) {
             letterSpacing: '0.5px',
             background: theme.formulaBg,
             border: `1px solid ${theme.formulaBorder}`,
-            boxShadow: '0 4px 16px rgba(0,0,0,0.08)',
+            boxShadow: `0 4px 20px rgba(0,0,0,0.1), 0 0 20px ${theme.accent}15`,
+            backdropFilter: 'blur(16px)',
+            WebkitBackdropFilter: 'blur(16px)',
           }}
         >
           {state.formula}

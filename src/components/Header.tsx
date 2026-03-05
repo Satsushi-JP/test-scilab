@@ -26,11 +26,14 @@ export function Header({ activeTab, onTabChange, isMobile, isTablet, tabletPanel
 
   const BTN_BASE: React.CSSProperties = {
     display: 'flex', alignItems: 'center', gap: 6,
-    borderRadius: 10, cursor: 'pointer', whiteSpace: 'nowrap',
+    borderRadius: 12, cursor: 'pointer', whiteSpace: 'nowrap',
     fontFamily: '"Nunito", sans-serif', fontWeight: 700,
-    letterSpacing: '0.02em', transition: 'all 0.2s',
-    background: theme.surface, border: `1px solid ${theme.border}`, color: theme.accent,
+    letterSpacing: '0.02em', transition: 'all 0.25s',
+    background: theme.glassBgSubtle, border: `1px solid ${theme.glassBorder}`,
+    color: theme.accent,
     fontSize: 13,
+    backdropFilter: 'blur(12px)',
+    WebkitBackdropFilter: 'blur(12px)',
   };
 
   useEffect(() => {
@@ -54,7 +57,7 @@ export function Header({ activeTab, onTabChange, isMobile, isTablet, tabletPanel
     fontSize: 13, letterSpacing: '0.02em',
     background: active ? theme.accentBg : 'transparent',
     border: 'none',
-    borderBottom: `1px solid ${theme.borderLight}`,
+    borderBottom: `1px solid ${theme.glassBorder}`,
     color: danger ? theme.dangerText : active ? theme.accent : theme.textSecondary,
     transition: 'background 0.15s',
   });
@@ -62,12 +65,14 @@ export function Header({ activeTab, onTabChange, isMobile, isTablet, tabletPanel
   return (
     <>
       <div
-        className="flex shrink-0 relative"
+        className="flex shrink-0 relative glass-panel"
         style={{
-          background: theme.surface,
-          borderBottom: `1px solid ${theme.border}`,
+          background: theme.glassBg,
+          borderBottom: `1px solid ${theme.glassBorder}`,
           flexDirection: 'column',
-          boxShadow: theme.shadow,
+          boxShadow: theme.glassShadow,
+          backdropFilter: theme.glassBlur,
+          WebkitBackdropFilter: theme.glassBlur,
         }}
       >
         {/* Main row */}
@@ -80,9 +85,9 @@ export function Header({ activeTab, onTabChange, isMobile, isTablet, tabletPanel
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
             <div style={{
               width: isMobile ? 34 : 42, height: isMobile ? 34 : 42,
-              borderRadius: 12, background: theme.accent,
+              borderRadius: 14, background: `linear-gradient(135deg, ${theme.accent}, ${theme.accentLight})`,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              boxShadow: `0 2px 8px ${theme.accent}40`,
+              boxShadow: `0 4px 16px ${theme.accent}40, 0 0 24px ${theme.accent}20`,
             }}>
               <FlaskConical size={isMobile ? 18 : 22} color="#ffffff" strokeWidth={2.5} />
             </div>
@@ -111,8 +116,8 @@ export function Header({ activeTab, onTabChange, isMobile, isTablet, tabletPanel
                 style={{
                   ...BTN_BASE,
                   padding: '8px 10px',
-                  background: menuOpen ? theme.accentBg : theme.surface,
-                  border: menuOpen ? `1px solid ${theme.accent}` : `1px solid ${theme.border}`,
+                  background: menuOpen ? theme.accentBg : theme.glassBgSubtle,
+                  border: menuOpen ? `1px solid ${theme.accent}` : `1px solid ${theme.glassBorder}`,
                   color: menuOpen ? theme.accent : theme.textSecondary,
                 }}
               >
@@ -120,17 +125,19 @@ export function Header({ activeTab, onTabChange, isMobile, isTablet, tabletPanel
               </button>
 
               {menuOpen && (
-                <div style={{
+                <div className="glass-panel-strong" style={{
                   position: 'absolute', top: 'calc(100% + 8px)', right: 0,
                   width: 220,
-                  background: theme.surface,
-                  border: `1px solid ${theme.border}`,
-                  borderRadius: 14,
+                  background: theme.glassBgStrong,
+                  border: `1px solid ${theme.glassBorder}`,
+                  borderRadius: 16,
                   boxShadow: theme.shadowLg,
+                  backdropFilter: 'blur(28px) saturate(200%)',
+                  WebkitBackdropFilter: 'blur(28px) saturate(200%)',
                   overflow: 'hidden',
                   zIndex: 200,
                 }}>
-                  <div style={{ padding: '10px 16px', background: theme.accentBg, borderBottom: `1px solid ${theme.border}`, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div style={{ padding: '10px 16px', background: theme.accentBg, borderBottom: `1px solid ${theme.glassBorder}`, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <span style={{ fontFamily: '"Nunito", sans-serif', fontSize: 11, color: theme.accent, letterSpacing: '0.05em', fontWeight: 700 }}>LEVEL {state.level}</span>
                     <span style={{ fontFamily: '"Nunito", sans-serif', fontSize: 13, fontWeight: 800, color: theme.accent }}>
                       {state.score} pts
@@ -168,56 +175,54 @@ export function Header({ activeTab, onTabChange, isMobile, isTablet, tabletPanel
           ) : (
             /* DESKTOP / TABLET buttons */
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
-              <span style={{ fontFamily: '"Space Mono", monospace', fontSize: 12, color: theme.statText, whiteSpace: 'nowrap', background: theme.statBg, padding: '4px 10px', borderRadius: 8 }}>
+              <span style={{ fontFamily: '"Space Mono", monospace', fontSize: 12, color: theme.statText, whiteSpace: 'nowrap', background: theme.statBg, padding: '4px 10px', borderRadius: 10, border: `1px solid ${theme.glassBorder}`, backdropFilter: 'blur(8px)' }}>
                 {state.placedAtoms.length} atom{state.placedAtoms.length !== 1 ? 's' : ''} &middot; {state.bonds.length} bond{state.bonds.length !== 1 ? 's' : ''}
               </span>
 
               {/* Dark/Light toggle */}
               <button onClick={toggleTheme}
                 style={{ ...BTN_BASE, padding: btnPad }}
-                onMouseEnter={e => { const b = e.currentTarget; b.style.background = theme.surfaceHover; b.style.borderColor = theme.accent; }}
-                onMouseLeave={e => { const b = e.currentTarget; b.style.background = theme.surface; b.style.borderColor = theme.border; }}>
+                onMouseEnter={e => { const b = e.currentTarget; b.style.background = theme.surfaceHover; b.style.borderColor = theme.accent; b.style.boxShadow = `0 0 16px ${theme.accent}25`; }}
+                onMouseLeave={e => { const b = e.currentTarget; b.style.background = theme.glassBgSubtle; b.style.borderColor = theme.glassBorder; b.style.boxShadow = 'none'; }}>
                 {mode === 'dark' ? <Sun size={iconSz} /> : <Moon size={iconSz} />}
               </button>
 
               <button onClick={() => setShowBondings(true)}
                 style={{ ...BTN_BASE, padding: btnPad }}
-                onMouseEnter={e => { const b = e.currentTarget; b.style.background = theme.surfaceHover; b.style.borderColor = theme.accent; }}
-                onMouseLeave={e => { const b = e.currentTarget; b.style.background = theme.surface; b.style.borderColor = theme.border; }}>
+                onMouseEnter={e => { const b = e.currentTarget; b.style.background = theme.surfaceHover; b.style.borderColor = theme.accent; b.style.boxShadow = `0 0 16px ${theme.accent}25`; }}
+                onMouseLeave={e => { const b = e.currentTarget; b.style.background = theme.glassBgSubtle; b.style.borderColor = theme.glassBorder; b.style.boxShadow = 'none'; }}>
                 <Beaker size={iconSz} /> Bondings
               </button>
 
               <button onClick={() => setShowElements(true)}
                 style={{ ...BTN_BASE, padding: btnPad }}
-                onMouseEnter={e => { const b = e.currentTarget; b.style.background = theme.surfaceHover; b.style.borderColor = theme.accent; }}
-                onMouseLeave={e => { const b = e.currentTarget; b.style.background = theme.surface; b.style.borderColor = theme.border; }}>
+                onMouseEnter={e => { const b = e.currentTarget; b.style.background = theme.surfaceHover; b.style.borderColor = theme.accent; b.style.boxShadow = `0 0 16px ${theme.accent}25`; }}
+                onMouseLeave={e => { const b = e.currentTarget; b.style.background = theme.glassBgSubtle; b.style.borderColor = theme.glassBorder; b.style.boxShadow = 'none'; }}>
                 <BookOpen size={iconSz} /> Elements
               </button>
 
               <button onClick={() => dispatch({ type: 'CLEAR_SANDBOX' })}
                 style={{ ...BTN_BASE, padding: btnPad, color: theme.dangerText, border: `1px solid ${theme.dangerBorder}` }}
-                onMouseEnter={e => { e.currentTarget.style.background = theme.dangerBg; e.currentTarget.style.borderColor = theme.dangerText; }}
-                onMouseLeave={e => { e.currentTarget.style.background = theme.surface; e.currentTarget.style.borderColor = theme.dangerBorder; }}>
+                onMouseEnter={e => { e.currentTarget.style.background = theme.dangerBg; e.currentTarget.style.borderColor = theme.dangerText; e.currentTarget.style.boxShadow = `0 0 16px ${theme.dangerText}25`; }}
+                onMouseLeave={e => { e.currentTarget.style.background = theme.glassBgSubtle; e.currentTarget.style.borderColor = theme.dangerBorder; e.currentTarget.style.boxShadow = 'none'; }}>
                 <RotateCcw size={iconSz} /> Clear
               </button>
 
               {isTablet && onTabletPanelChange && (
                 <>
                   <button onClick={() => onTabletPanelChange(tabletPanel === 'guide' ? 'none' : 'guide')}
-                    style={{ ...BTN_BASE, padding: btnPad, background: tabletPanel === 'guide' ? theme.accentBg : theme.surface, border: tabletPanel === 'guide' ? `1px solid ${theme.accent}` : `1px solid ${theme.border}`, color: tabletPanel === 'guide' ? theme.accent : theme.textSecondary }}>
+                    style={{ ...BTN_BASE, padding: btnPad, background: tabletPanel === 'guide' ? theme.accentBg : theme.glassBgSubtle, border: tabletPanel === 'guide' ? `1px solid ${theme.accent}` : `1px solid ${theme.glassBorder}`, color: tabletPanel === 'guide' ? theme.accent : theme.textSecondary }}>
                     <LayoutGrid size={iconSz} /> Guide
                   </button>
                   <button onClick={() => onTabletPanelChange(tabletPanel === 'molecules' ? 'none' : 'molecules')}
-                    style={{ ...BTN_BASE, padding: btnPad, background: tabletPanel === 'molecules' ? theme.accentBg : theme.surface, border: tabletPanel === 'molecules' ? `1px solid ${theme.accent}` : `1px solid ${theme.border}`, color: tabletPanel === 'molecules' ? theme.accent : theme.textSecondary }}>
+                    style={{ ...BTN_BASE, padding: btnPad, background: tabletPanel === 'molecules' ? theme.accentBg : theme.glassBgSubtle, border: tabletPanel === 'molecules' ? `1px solid ${theme.accent}` : `1px solid ${theme.glassBorder}`, color: tabletPanel === 'molecules' ? theme.accent : theme.textSecondary }}>
                     <Atom size={iconSz} /> Molecules
                   </button>
                 </>
               )}
 
-
-
               <button onClick={() => dispatch({ type: 'TOGGLE_TEACHER' })}
-                style={{ ...BTN_BASE, padding: btnPad, background: state.showTeacherDash ? theme.accent : theme.surface, border: state.showTeacherDash ? `1px solid ${theme.accentDark}` : `1px solid ${theme.border}`, color: state.showTeacherDash ? '#ffffff' : theme.textSecondary }}>
+                style={{ ...BTN_BASE, padding: btnPad, background: state.showTeacherDash ? `linear-gradient(135deg, ${theme.accent}, ${theme.accentLight})` : theme.glassBgSubtle, border: state.showTeacherDash ? `1px solid ${theme.accentDark}` : `1px solid ${theme.glassBorder}`, color: state.showTeacherDash ? '#ffffff' : theme.textSecondary, boxShadow: state.showTeacherDash ? `0 4px 16px ${theme.accent}30` : 'none' }}>
                 <ClipboardList size={iconSz} /> My Progress
               </button>
             </div>
@@ -226,7 +231,7 @@ export function Header({ activeTab, onTabChange, isMobile, isTablet, tabletPanel
 
         {/* Mobile tab bar */}
         {isMobile && onTabChange && (
-          <div style={{ display: 'flex', gap: 6, borderTop: `1px solid ${theme.border}`, padding: '6px 12px', background: theme.surfaceAlt }}>
+          <div className="glass-panel-subtle" style={{ display: 'flex', gap: 6, borderTop: `1px solid ${theme.glassBorder}`, padding: '6px 12px', background: theme.glassBgSubtle, backdropFilter: 'blur(12px)' }}>
             {([
               { id: 'lab',       label: 'Lab',       Icon: FlaskConical },
               { id: 'guide',     label: 'Guide',     Icon: LayoutGrid },
@@ -235,12 +240,13 @@ export function Header({ activeTab, onTabChange, isMobile, isTablet, tabletPanel
               <button key={id} onClick={() => onTabChange(id)}
                 style={{
                   flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5,
-                  padding: '8px 0', borderRadius: 10, cursor: 'pointer',
+                  padding: '8px 0', borderRadius: 12, cursor: 'pointer',
                   fontFamily: '"Nunito", sans-serif', fontSize: 12, fontWeight: 700,
-                  transition: 'all 0.2s',
-                  background: activeTab === id ? theme.accent : 'transparent',
+                  transition: 'all 0.25s',
+                  background: activeTab === id ? `linear-gradient(135deg, ${theme.accent}, ${theme.accentLight})` : 'transparent',
                   border: activeTab === id ? `1px solid ${theme.accentDark}` : '1px solid transparent',
                   color: activeTab === id ? '#ffffff' : theme.textTertiary,
+                  boxShadow: activeTab === id ? `0 4px 16px ${theme.accent}30` : 'none',
                 }}>
                 <Icon size={14} /> {label}
               </button>

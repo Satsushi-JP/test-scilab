@@ -41,14 +41,23 @@ function AppLayout() {
   }, []);
 
   const legend = (
-    <div className="flex items-center gap-6 px-4 shrink-0" style={{ height: 36, background: theme.surfaceAlt, borderTop: `1px solid ${theme.border}` }}>
+    <div
+      className="flex items-center gap-6 px-4 shrink-0 glass-panel"
+      style={{
+        height: 40,
+        background: theme.glassBgSubtle,
+        borderTop: `1px solid ${theme.glassBorder}`,
+        backdropFilter: theme.glassBlur,
+        WebkitBackdropFilter: theme.glassBlur,
+      }}
+    >
       {[
         { color: '#14b8a6', label: 'Covalent Bond' },
         { color: '#f43f5e', label: 'Ionic Bond' },
         { color: '#3b82f6', label: 'Metallic Bond' },
       ].map(({ color, label }) => (
         <div key={label} className="flex items-center gap-2">
-          <div className="w-5 h-0.5 rounded-full" style={{ background: color }} />
+          <div className="w-5 h-0.5 rounded-full" style={{ background: color, boxShadow: `0 0 6px ${color}60` }} />
           <span className="text-xs font-share-tech" style={{ color: theme.textSecondary }}>{label}</span>
         </div>
       ))}
@@ -57,83 +66,96 @@ function AppLayout() {
 
   return (
     <ToastContext.Provider value={showToast}>
-      <div className="w-full h-screen flex flex-col overflow-hidden font-exo2" style={{ background: theme.bg, color: theme.text }}>
-        <Header
-          isMobile={isMobile}
-          isTablet={isTablet}
-          activeTab={activeTab}
-          onTabChange={setActiveTab}
-          tabletPanel={tabletPanel}
-          onTabletPanelChange={setTabletPanel}
-        />
+      <div className="w-full h-screen flex flex-col overflow-hidden font-exo2 relative" style={{ color: theme.text }}>
 
-        {isMobile ? (
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', padding: '8px 8px 0', maxWidth: '100vw', paddingBottom: 'env(safe-area-inset-bottom, 8px)' }}>
-            {activeTab === 'lab' && (
-              <>
-                <div style={{ flex: 1, overflow: 'hidden', borderRadius: 12, display: 'flex', flexDirection: 'column', minHeight: 0, marginBottom: 8 }}>
-                  <Sandbox isMobile />
+        {/* Animated orb background */}
+        <div className="fixed inset-0 overflow-hidden pointer-events-none" style={{ zIndex: 0 }}>
+          <div className="orb orb-1" />
+          <div className="orb orb-2" />
+          <div className="orb orb-3" />
+        </div>
+
+        {/* Content layer */}
+        <div className="relative z-10 flex flex-col h-full overflow-hidden">
+          <Header
+            isMobile={isMobile}
+            isTablet={isTablet}
+            activeTab={activeTab}
+            onTabChange={setActiveTab}
+            tabletPanel={tabletPanel}
+            onTabletPanelChange={setTabletPanel}
+          />
+
+          {isMobile ? (
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', padding: '8px 8px 0', maxWidth: '100vw', paddingBottom: 'env(safe-area-inset-bottom, 8px)' }}>
+              {activeTab === 'lab' && (
+                <>
+                  <div style={{ flex: 1, overflow: 'hidden', borderRadius: 16, display: 'flex', flexDirection: 'column', minHeight: 0, marginBottom: 8 }}>
+                    <Sandbox isMobile />
+                  </div>
+                  <div style={{ flexShrink: 0, paddingBottom: 64 }}>
+                    {legend}
+                  </div>
+                </>
+              )}
+              {activeTab === 'guide' && (
+                <div style={{ flex: 1, overflow: 'hidden', paddingBottom: 64 }}>
+                  <LeftPanel fullHeight isMobile onToast={showToast} />
                 </div>
-                <div style={{ flexShrink: 0, paddingBottom: 64 }}>
-                  {legend}
-                </div>
-              </>
-            )}
-            {activeTab === 'guide' && (
-              <div style={{ flex: 1, overflow: 'hidden', paddingBottom: 64 }}>
-                <LeftPanel fullHeight isMobile onToast={showToast} />
-              </div>
-            )}
-            {activeTab === 'molecules' && (
-              <div style={{ flex: 1, overflow: 'hidden', paddingBottom: 64 }}>
-                <RightPanel fullHeight />
-              </div>
-            )}
-          </div>
-        ) : isTablet ? (
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', padding: '8px 8px 0', gap: 8 }}>
-            <div style={{ flex: 1, display: 'flex', gap: 8, overflow: 'hidden', minHeight: 0 }}>
-              <div style={{ flex: 1, overflow: 'hidden', minWidth: 0, display: 'flex', flexDirection: 'column' }}>
-                <Sandbox />
-              </div>
-              {tabletPanel !== 'none' && (
-                <div style={{ width: 320, flexShrink: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
-                  {tabletPanel === 'guide' && <LeftPanel fullHeight isTablet onToast={showToast} />}
-                  {tabletPanel === 'molecules' && <RightPanel fullHeight />}
+              )}
+              {activeTab === 'molecules' && (
+                <div style={{ flex: 1, overflow: 'hidden', paddingBottom: 64 }}>
+                  <RightPanel fullHeight />
                 </div>
               )}
             </div>
-            {legend}
-          </div>
-        ) : (
-          <>
-            <div className="flex-1 flex gap-3 p-3 overflow-hidden">
-              <LeftPanel />
-              <div className="flex-1 flex flex-col gap-3 overflow-hidden">
-                <Sandbox />
+          ) : isTablet ? (
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', padding: '10px 10px 0', gap: 10 }}>
+              <div style={{ flex: 1, display: 'flex', gap: 10, overflow: 'hidden', minHeight: 0 }}>
+                <div style={{ flex: 1, overflow: 'hidden', minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+                  <Sandbox />
+                </div>
+                {tabletPanel !== 'none' && (
+                  <div style={{ width: 340, flexShrink: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                    {tabletPanel === 'guide' && <LeftPanel fullHeight isTablet onToast={showToast} />}
+                    {tabletPanel === 'molecules' && <RightPanel fullHeight />}
+                  </div>
+                )}
               </div>
-              <RightPanel />
+              {legend}
             </div>
-            {legend}
-          </>
-        )}
+          ) : (
+            <>
+              <div className="flex-1 flex gap-3 p-3 overflow-hidden">
+                <LeftPanel />
+                <div className="flex-1 flex flex-col gap-3 overflow-hidden">
+                  <Sandbox />
+                </div>
+                <RightPanel />
+              </div>
+              {legend}
+            </>
+          )}
 
-        <StudentDashboard />
+          <StudentDashboard />
 
-        <div style={{ position: 'fixed', bottom: 48, left: '50%', transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'center', zIndex: 9999, pointerEvents: 'none' }}>
-          {toasts.map(t => (
-            <div key={t.id} style={{
-              padding: '8px 18px', borderRadius: 20,
-              background: theme.toastBg,
-              border: `1px solid ${theme.toastBorder}`,
-              boxShadow: theme.toastShadow,
-              fontFamily: '"Space Mono", monospace', fontSize: 13, color: theme.toastText,
-              whiteSpace: 'nowrap',
-              animation: 'slideUp 0.25s ease-out',
-            }}>
-              {t.msg}
-            </div>
-          ))}
+          <div style={{ position: 'fixed', bottom: 48, left: '50%', transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'center', zIndex: 9999, pointerEvents: 'none' }}>
+            {toasts.map(t => (
+              <div key={t.id} className="glass-panel" style={{
+                padding: '10px 20px', borderRadius: 20,
+                background: theme.toastBg,
+                border: `1px solid ${theme.toastBorder}`,
+                boxShadow: theme.toastShadow,
+                backdropFilter: theme.glassBlur,
+                WebkitBackdropFilter: theme.glassBlur,
+                fontFamily: '"Space Mono", monospace', fontSize: 13, color: theme.toastText,
+                whiteSpace: 'nowrap',
+                animation: 'slideUp 0.25s ease-out',
+              }}>
+                {t.msg}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </ToastContext.Provider>

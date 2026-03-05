@@ -7,7 +7,6 @@
   --font-mono: "Space Mono", monospace;
   --font-sans: "Inter", sans-serif;
 
-  /* Keep old font names for backward compat during migration */
   --font-orbitron: "Nunito", sans-serif;
   --font-share-tech: "Space Mono", monospace;
   --font-exo2: "Inter", sans-serif;
@@ -17,58 +16,67 @@
   --animate-float-triangle: float-bubble 4s ease-in-out infinite;
   --animate-slideUp: slideUp 0.25s ease-out;
   --animate-bounce-in: bounce-in 0.4s ease-out;
+  --animate-mesh-move: mesh-move 25s ease-in-out infinite;
+  --animate-orb-float-1: orb-float-1 20s ease-in-out infinite;
+  --animate-orb-float-2: orb-float-2 25s ease-in-out infinite;
+  --animate-orb-float-3: orb-float-3 18s ease-in-out infinite;
+  --animate-shimmer: shimmer 3s ease-in-out infinite;
 
   @keyframes twinkle {
-    0%,
-    100% {
-      opacity: 0.15;
-    }
-    50% {
-      opacity: 0.45;
-    }
+    0%, 100% { opacity: 0.15; }
+    50% { opacity: 0.45; }
   }
   @keyframes pulse-glow {
-    0%,
-    100% {
-      box-shadow: 0 0 8px #14b8a640;
-    }
-    50% {
-      box-shadow: 0 0 16px #14b8a6aa;
-    }
+    0%, 100% { box-shadow: 0 0 8px #0ea5e940; }
+    50% { box-shadow: 0 0 16px #0ea5e9aa; }
   }
   @keyframes float-bubble {
-    0%,
-    100% {
-      transform: translateY(0px) scale(1);
-      opacity: 0.15;
-    }
-    50% {
-      transform: translateY(-8px) scale(1.05);
-      opacity: 0.25;
-    }
+    0%, 100% { transform: translateY(0px) scale(1); opacity: 0.15; }
+    50% { transform: translateY(-8px) scale(1.05); opacity: 0.25; }
   }
   @keyframes slideUp {
-    from {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
   }
   @keyframes bounce-in {
-    0% {
-      transform: scale(0.9);
-      opacity: 0;
+    0% { transform: scale(0.9); opacity: 0; }
+    60% { transform: scale(1.02); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes mesh-move {
+    0%, 100% {
+      background-position: 0% 50%;
     }
-    60% {
-      transform: scale(1.02);
+    25% {
+      background-position: 50% 0%;
     }
-    100% {
-      transform: scale(1);
-      opacity: 1;
+    50% {
+      background-position: 100% 50%;
     }
+    75% {
+      background-position: 50% 100%;
+    }
+  }
+  @keyframes orb-float-1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(10vw, -8vh) scale(1.15); }
+    50% { transform: translate(-5vw, 12vh) scale(0.9); }
+    75% { transform: translate(8vw, 5vh) scale(1.05); }
+  }
+  @keyframes orb-float-2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(-12vw, 10vh) scale(1.1); }
+    66% { transform: translate(6vw, -6vh) scale(0.95); }
+  }
+  @keyframes orb-float-3 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(-8vw, -10vh) scale(1.2); }
+    50% { transform: translate(10vw, 5vh) scale(0.85); }
+    75% { transform: translate(-3vw, 8vh) scale(1.1); }
+  }
+  @keyframes shimmer {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 0.8; }
   }
 }
 
@@ -87,34 +95,122 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Prevent iOS bounce scroll */
 body {
   position: fixed;
   inset: 0;
 }
 
+/* ── Animated mesh gradient backgrounds ─────────────────────────── */
+[data-theme="light"] body {
+  background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 15%, #e0e7ff 30%, #ede9fe 45%, #fce7f3 60%, #fff1f2 75%, #ecfdf5 90%, #e0f2fe 100%);
+  background-size: 400% 400%;
+  animation: mesh-move 25s ease-in-out infinite;
+}
+
+[data-theme="dark"] body {
+  background: linear-gradient(135deg, #0c1222 0%, #0a1628 15%, #0f172a 30%, #1a1033 45%, #1e1338 60%, #0d1b2a 75%, #0a192a 90%, #0c1222 100%);
+  background-size: 400% 400%;
+  animation: mesh-move 25s ease-in-out infinite;
+}
+
+/* ── Glass utility classes ──────────────────────────────────────── */
+.glass-panel {
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+.glass-panel-strong {
+  backdrop-filter: blur(28px) saturate(200%);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+}
+
+.glass-panel-subtle {
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+}
+
+/* ── Scrollbar styling ──────────────────────────────────────────── */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: transparent;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb {
-  background: #94a3b8;
+  background: rgba(0,0,0,0.12);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #64748b;
+  background: rgba(0,0,0,0.2);
 }
 
-[data-theme="dark"] ::-webkit-scrollbar-track {
-  background: #162032;
-}
 [data-theme="dark"] ::-webkit-scrollbar-thumb {
-  background: #3a4f6a;
+  background: rgba(255,255,255,0.1);
 }
 [data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
-  background: #5a6f8a;
+  background: rgba(255,255,255,0.18);
+}
+
+/* ── Glow effects for accent elements ───────────────────────────── */
+.glow-accent {
+  box-shadow: 0 0 20px rgba(14,165,233,0.15), 0 0 40px rgba(14,165,233,0.05);
+}
+
+[data-theme="dark"] .glow-accent {
+  box-shadow: 0 0 20px rgba(56,189,248,0.2), 0 0 40px rgba(56,189,248,0.08);
+}
+
+/* ── Floating orb backgrounds ───────────────────────────────────── */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.4;
+  pointer-events: none;
+  will-change: transform;
+}
+
+[data-theme="dark"] .orb {
+  opacity: 0.25;
+}
+
+.orb-1 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #0ea5e9 0%, transparent 70%);
+  top: -10%;
+  left: -5%;
+  animation: orb-float-1 20s ease-in-out infinite;
+}
+
+.orb-2 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, #8b5cf6 0%, transparent 70%);
+  top: 40%;
+  right: -8%;
+  animation: orb-float-2 25s ease-in-out infinite;
+}
+
+.orb-3 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, #14b8a6 0%, transparent 70%);
+  bottom: -5%;
+  left: 30%;
+  animation: orb-float-3 18s ease-in-out infinite;
+}
+
+[data-theme="dark"] .orb-1 {
+  background: radial-gradient(circle, #0c4a6e 0%, transparent 70%);
+}
+
+[data-theme="dark"] .orb-2 {
+  background: radial-gradient(circle, #3b0764 0%, transparent 70%);
+}
+
+[data-theme="dark"] .orb-3 {
+  background: radial-gradient(circle, #042f2e 0%, transparent 70%);
 }

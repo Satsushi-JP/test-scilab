@@ -22,12 +22,18 @@ export function BondLines({ atoms, bonds }: BondLinesProps) {
 
         if (bond.order === 1) {
           return (
-            <line
-              key={i}
-              x1={a.x} y1={a.y} x2={b.x} y2={b.y}
-              stroke={color} strokeWidth={3} strokeLinecap="round"
-              opacity={0.8}
-            />
+            <g key={i}>
+              <line
+                x1={a.x} y1={a.y} x2={b.x} y2={b.y}
+                stroke={color} strokeWidth={6} strokeLinecap="round"
+                opacity={0.15}
+              />
+              <line
+                x1={a.x} y1={a.y} x2={b.x} y2={b.y}
+                stroke={color} strokeWidth={3} strokeLinecap="round"
+                opacity={0.85}
+              />
+            </g>
           );
         }
 

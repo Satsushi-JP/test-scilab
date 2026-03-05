@@ -294,16 +294,17 @@ export function ElementsPanel({ onClose, onToast }: ElementsPanelProps) {
   const activeCatColor = selected ? CATEGORY_COLORS[selected.category] : null;
 
   return (
-    <div style={{ position: 'fixed', inset: 0, zIndex: 2000, display: 'flex', flexDirection: 'column', background: theme.bg, fontFamily: '"Inter", sans-serif' }}>
+    <div className="glass-panel-strong" style={{ position: 'fixed', inset: 0, zIndex: 2000, display: 'flex', flexDirection: 'column', background: theme.glassBgStrong, fontFamily: '"Inter", sans-serif', backdropFilter: 'blur(32px) saturate(200%)', WebkitBackdropFilter: 'blur(32px) saturate(200%)' }}>
 
       {/* ── Header ── */}
-      <div style={{
+      <div className="glass-panel" style={{
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         padding: isMobile ? '10px 12px' : '14px 24px',
-        background: theme.surface,
-        borderBottom: `1px solid ${theme.border}`,
+        background: theme.glassBg,
+        borderBottom: `1px solid ${theme.glassBorder}`,
         flexShrink: 0, gap: 10,
-        boxShadow: theme.shadow,
+        boxShadow: theme.glassShadow,
+        backdropFilter: theme.glassBlur,
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: isMobile ? 8 : 12 }}>
           <div style={{ width: 36, height: 36, borderRadius: 10, background: theme.accentBg, border: `1px solid ${theme.accent}40`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
@@ -324,11 +325,11 @@ export function ElementsPanel({ onClose, onToast }: ElementsPanelProps) {
             style={{
               width: isMobile ? '100%' : 240, minWidth: 0,
               padding: '8px 14px', background: theme.inputBg, border: `1px solid ${theme.inputBorder}`,
-              borderRadius: 10, color: theme.text, fontFamily: '"Inter", sans-serif',
-              fontSize: 13, outline: 'none', transition: 'border-color 0.2s',
+              borderRadius: 12, color: theme.text, fontFamily: '"Inter", sans-serif',
+              fontSize: 13, outline: 'none', transition: 'all 0.25s', backdropFilter: 'blur(8px)',
             }}
-            onFocus={e => (e.currentTarget.style.borderColor = theme.accent)}
-            onBlur={e => (e.currentTarget.style.borderColor = theme.inputBorder)}
+            onFocus={e => { e.currentTarget.style.borderColor = theme.accent; e.currentTarget.style.boxShadow = `0 0 16px ${theme.accent}20`; }}
+            onBlur={e => { e.currentTarget.style.borderColor = theme.inputBorder; e.currentTarget.style.boxShadow = 'none'; }}
           />
           <button
             onClick={onClose}

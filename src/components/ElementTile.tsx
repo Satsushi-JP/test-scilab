@@ -36,8 +36,8 @@ function ElementPopup({ el, onClose }: ElementPopupProps) {
     ['Category', el.category.replace(/-/g, ' ')],
   ];
   return (
-    <div onClick={onClose} style={{ position: 'fixed', inset: 0, zIndex: 9999, background: theme.overlay, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, backdropFilter: 'blur(4px)' }}>
-      <div onClick={e => e.stopPropagation()} style={{ width: '100%', maxWidth: 340, borderRadius: 20, overflow: 'hidden', background: theme.surface, border: `2px solid ${colors.border}`, boxShadow: '0 16px 48px rgba(0,0,0,0.15)' }}>
+    <div onClick={onClose} style={{ position: 'fixed', inset: 0, zIndex: 9999, background: theme.overlay, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }}>
+      <div onClick={e => e.stopPropagation()} className="glass-panel-strong" style={{ width: '100%', maxWidth: 340, borderRadius: 22, overflow: 'hidden', background: theme.glassBgStrong, border: `2px solid ${colors.border}`, boxShadow: `0 16px 48px rgba(0,0,0,0.2), 0 0 40px ${colors.border}15`, backdropFilter: 'blur(28px) saturate(200%)', WebkitBackdropFilter: 'blur(28px) saturate(200%)' }}>
         <div style={{ padding: '20px 24px 16px', background: colors.bg, borderBottom: `1px solid ${colors.border}`, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <div>
             <div style={{ fontFamily: '"Nunito", sans-serif', fontSize: 48, fontWeight: 900, color: colors.text, lineHeight: 1 }}>{el.symbol}</div>
@@ -51,7 +51,7 @@ function ElementPopup({ el, onClose }: ElementPopupProps) {
         </div>
         <div style={{ padding: '16px 20px 20px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
           {rows.map(([label, value]) => (
-            <div key={String(label)} style={{ padding: '10px 12px', borderRadius: 10, background: theme.surfaceAlt, border: `1px solid ${theme.border}` }}>
+              <div key={String(label)} className="glass-panel-subtle" style={{ padding: '10px 12px', borderRadius: 12, background: theme.glassBgSubtle, border: `1px solid ${theme.glassBorder}`, backdropFilter: 'blur(8px)' }}>
               <div style={{ fontFamily: '"Inter", sans-serif', fontSize: 9, color: theme.textTertiary, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 4 }}>{label}</div>
               <div style={{ fontFamily: '"Nunito", sans-serif', fontSize: 14, fontWeight: 700, color: theme.text }}>{String(value)}</div>
             </div>
@@ -232,13 +232,15 @@ export function ElementTile({ el, tiny = false, onToast, isMobile }: ElementTile
 
   const sharedStyle: React.CSSProperties = {
     userSelect: 'none',
-    transition: 'all 0.2s',
+    transition: 'all 0.25s',
     background: colors.bg,
-    border: `1px solid ${colors.border}`,
+    border: `1px solid ${colors.border}40`,
     color: colors.text,
     touchAction: treatAsTablet ? 'pan-y' : 'auto',
     cursor: 'pointer',
     position: 'relative',
+    backdropFilter: 'blur(6px)',
+    WebkitBackdropFilter: 'blur(6px)',
   };
 
   return (
@@ -254,7 +256,7 @@ export function ElementTile({ el, tiny = false, onToast, isMobile }: ElementTile
           onClick={handleClick}
           title={`${el.name} (${el.atomicNumber})`}
           style={{ ...sharedStyle, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', aspectRatio: '1', borderRadius: 4, padding: 1, zIndex: 1 }}
-          onMouseEnter={e => { const d = e.currentTarget as HTMLDivElement; d.style.transform = 'scale(1.2)'; d.style.zIndex = '10'; d.style.boxShadow = `0 2px 8px ${colors.border}40`; }}
+          onMouseEnter={e => { const d = e.currentTarget as HTMLDivElement; d.style.transform = 'scale(1.2)'; d.style.zIndex = '10'; d.style.boxShadow = `0 4px 16px ${colors.border}40, 0 0 12px ${colors.border}20`; }}
           onMouseLeave={e => { const d = e.currentTarget as HTMLDivElement; d.style.transform = 'scale(1)'; d.style.zIndex = '1'; d.style.boxShadow = 'none'; }}
         >
           <span style={{ fontSize: 'clamp(7px, 0.6vw, 10px)', opacity: 0.7, lineHeight: 1, fontFamily: '"Space Mono", monospace' }}>{el.atomicNumber}</span>
@@ -268,8 +270,8 @@ export function ElementTile({ el, tiny = false, onToast, isMobile }: ElementTile
           onTouchStart={handleTouchStart}
           onClick={handleClick}
           title={`${el.name} -- tap to add`}
-          style={{ ...sharedStyle, borderRadius: 10, display: 'flex', flexDirection: 'column', gap: 2, padding: '8px 10px', minWidth: 64 }}
-          onMouseEnter={e => { const d = e.currentTarget as HTMLDivElement; d.style.boxShadow = `0 4px 12px ${colors.border}30`; d.style.transform = 'scale(1.04)'; }}
+          style={{ ...sharedStyle, borderRadius: 12, display: 'flex', flexDirection: 'column', gap: 2, padding: '8px 10px', minWidth: 64 }}
+          onMouseEnter={e => { const d = e.currentTarget as HTMLDivElement; d.style.boxShadow = `0 6px 20px ${colors.border}30, 0 0 16px ${colors.border}15`; d.style.transform = 'scale(1.04)'; }}
           onMouseLeave={e => { const d = e.currentTarget as HTMLDivElement; d.style.boxShadow = 'none'; d.style.transform = 'scale(1)'; }}
         >
           <div style={{ fontFamily: '"Space Mono", monospace', fontSize: 12, opacity: 0.6, lineHeight: 1 }}>{el.atomicNumber}</div>
